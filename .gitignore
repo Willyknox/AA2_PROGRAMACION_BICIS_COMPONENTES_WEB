@@ -1,0 +1,17 @@
+target/
+.idea/
+.vscode/
+.run/
+.ruff_cache/
+*.iml
+
+# Logs and local data files
+cargo_run.log
+wifilog.txt
+
+# Class examples / reference material
+EXAMPLES for context/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
