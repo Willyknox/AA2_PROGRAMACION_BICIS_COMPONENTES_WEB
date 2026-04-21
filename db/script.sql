@@ -1,13 +1,13 @@
 -- DB & GRANT no son necesarios, ya han sido provisionados por TrueNAS:
 -- CREATE DATABASE IF NOT EXISTS bikeshop;
 -- GRANT ALL PRIVILEGES ON bikeshop.* TO 'bikeshop'@'%';
-USE bikeshop;
-
+-- USE no es válido de forma nativa en PostgreSQL (se usa \c en psql).
+-- Asegúrate de ejecutar este script conectado directamente a la bbdd bikeshop.
 -- =============================================
 -- TABLA: users (login + roles)
 -- =============================================
 CREATE TABLE IF NOT EXISTS users (
-    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -18,11 +18,11 @@ CREATE TABLE IF NOT EXISTS users (
 -- TABLA: bikes (bicicletas)
 -- =============================================
 CREATE TABLE IF NOT EXISTS bikes (
-    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    id SERIAL PRIMARY KEY,
     model VARCHAR(100) NOT NULL,
     brand VARCHAR(100) NOT NULL,
     tire_inches INT NOT NULL DEFAULT 26,
-    price FLOAT NOT NULL DEFAULT 0,
+    price REAL NOT NULL DEFAULT 0,
     is_ebike BOOLEAN NOT NULL DEFAULT FALSE,
     launch_date DATE DEFAULT CURRENT_DATE,
     image VARCHAR(255) DEFAULT 'default.jpg',
@@ -33,26 +33,26 @@ CREATE TABLE IF NOT EXISTS bikes (
 -- TABLA: components (componentes de bicicleta)
 -- =============================================
 CREATE TABLE IF NOT EXISTS components (
-    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    id SERIAL PRIMARY KEY,
     reference VARCHAR(50) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL,
     category VARCHAR(50) NOT NULL,
     compatible_shimano BOOLEAN NOT NULL DEFAULT FALSE,
-    weight_grams FLOAT NOT NULL DEFAULT 0,
+    weight_grams REAL NOT NULL DEFAULT 0,
     entry_date DATE DEFAULT CURRENT_DATE,
-    price FLOAT NOT NULL DEFAULT 0
+    price REAL NOT NULL DEFAULT 0
 );
 
 -- =============================================
 -- TABLA: customers (clientes)
 -- =============================================
 CREATE TABLE IF NOT EXISTS customers (
-    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    id SERIAL PRIMARY KEY,
     national_id VARCHAR(20) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     loyalty_points INT NOT NULL DEFAULT 0,
-    balance FLOAT NOT NULL DEFAULT 0,
+    balance REAL NOT NULL DEFAULT 0,
     is_member BOOLEAN NOT NULL DEFAULT FALSE,
     registration_date DATE DEFAULT CURRENT_DATE
 );
@@ -61,11 +61,11 @@ CREATE TABLE IF NOT EXISTS customers (
 -- TABLA: orders (pedidos — relación customers + bikes)
 -- =============================================
 CREATE TABLE IF NOT EXISTS orders (
-    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
-    customer_id INT UNSIGNED NOT NULL,
-    bike_id INT UNSIGNED NOT NULL,
+    id SERIAL PRIMARY KEY,
+    customer_id INT NOT NULL,
+    bike_id INT NOT NULL,
     order_date DATE DEFAULT CURRENT_DATE,
-    total_amount FLOAT NOT NULL DEFAULT 0,
+    total_amount REAL NOT NULL DEFAULT 0,
     status VARCHAR(30) NOT NULL DEFAULT 'pendiente',
     is_paid BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE,
