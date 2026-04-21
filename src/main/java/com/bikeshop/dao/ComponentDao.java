@@ -19,18 +19,18 @@ public interface ComponentDao {
     @RegisterRowMapper(ComponentMapper.class)
     Component getById(@Bind("id") int id);
 
-    @SqlQuery("SELECT * FROM components WHERE name LIKE CONCAT('%', :searchTerm, '%') OR category LIKE CONCAT('%', :searchTerm, '%')")
+    @SqlQuery("SELECT * FROM components WHERE name LIKE '%' || :searchTerm || '%' OR category LIKE '%' || :searchTerm || '%'")
     @RegisterRowMapper(ComponentMapper.class)
     List<Component> search(@Bind("searchTerm") String searchTerm);
 
     @SqlUpdate("INSERT INTO components (reference, name, category, compatible_shimano, weight_grams, entry_date, price) " +
-            "VALUES (:reference, :name, :category, :compatibleShimano, :weightGrams, :entryDate, :price)")
+            "VALUES (:reference, :name, :category, :compatibleShimano, :weightGrams, CAST(:entryDate AS DATE), :price)")
     void add(@Bind("reference") String reference, @Bind("name") String name, @Bind("category") String category,
              @Bind("compatibleShimano") boolean compatibleShimano, @Bind("weightGrams") float weightGrams,
              @Bind("entryDate") String entryDate, @Bind("price") float price);
 
     @SqlUpdate("UPDATE components SET reference = :reference, name = :name, category = :category, " +
-            "compatible_shimano = :compatibleShimano, weight_grams = :weightGrams, entry_date = :entryDate, price = :price WHERE id = :id")
+            "compatible_shimano = :compatibleShimano, weight_grams = :weightGrams, entry_date = CAST(:entryDate AS DATE), price = :price WHERE id = :id")
     void modify(@Bind("reference") String reference, @Bind("name") String name, @Bind("category") String category,
                 @Bind("compatibleShimano") boolean compatibleShimano, @Bind("weightGrams") float weightGrams,
                 @Bind("entryDate") String entryDate, @Bind("price") float price, @Bind("id") int id);

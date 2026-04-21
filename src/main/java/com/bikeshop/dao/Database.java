@@ -10,8 +10,8 @@ public class Database {
     public static Handle db;
 
     public static void connect() throws ClassNotFoundException {
-        Class.forName("org.mariadb.jdbc.Driver");
-        jdbi = Jdbi.create("jdbc:mariadb://192.168.0.212:3306/bikeshop", "bikeshop", "610763");
+        Class.forName("org.postgresql.Driver");
+        jdbi = Jdbi.create("jdbc:postgresql://192.168.0.212:5432/bikeshop", "bikeshop", "610763");
         jdbi.installPlugin(new SqlObjectPlugin());
         db = jdbi.open();
     }
